@@ -28,7 +28,10 @@ vim.keymap.set('n', '<s-h>', ':bprevious<cr>', { silent = true })
 vim.keymap.set('n', '<leader>q', ':q<cr>', { silent = true })
 vim.keymap.set('n', '<leader>h', ':set hidden <bar> close<cr>', { silent = true })
 
-vim.keymap.set('n', '<leader>oh', ':e %:h<cr>', { silent = true })
+vim.keymap.set('n', '<leader>oh', function()
+  local dir = vim.fn.expand '%:h'
+  vim.cmd.edit(dir ~= '' and dir or '.')
+end, { silent = true })
 
 -- Quickfix
 vim.keymap.set('n', '<leader>co', ':copen<cr>', { silent = true })
