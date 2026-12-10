@@ -6,6 +6,16 @@ local home_dir = os.getenv 'HOME'
 
 local java_home = os.getenv 'JAVA_HOME'
 
+local sdkman_java_dir = home_dir .. '/.sdkman/candidates/java'
+
+local function find_jdk(major)
+  local candidates = vim.fn.glob(sdkman_java_dir .. '/' .. major .. '*', true, true)
+  table.sort(candidates)
+  return candidates[#candidates]
+end
+
+local jdtls_java_home = find_jdk(25) or java_home
+
 local local_lombok = vim.fn.expand '$MASON/share/jdtls/lombok.jar'
 
 local project_name = vim.fn.fnamemodify(vim.fn.getcwd(), ':p:h:t')
@@ -29,6 +39,8 @@ return {
     workspace_dir,
   },
 
+  cmd_env = { JAVA_HOME = jdtls_java_home },
+
   filetypes = { 'java' },
 
   root_markers = { 'gradlew', '.git', 'mvnw', 'settings.gradle' },
@@ -45,7 +57,9 @@ return {
       import = {
         gradle = {
           arguments = { '--no-parallel' },
-          wrapper = { enabled = false },
+          wrapper = {
+            enabled = false,
+          },
           version = '8.14',
           java = {
             home = java_home,
@@ -56,7 +70,7 @@ return {
         runtimes = {
           {
             name = 'JavaSE-21',
-            path = '~/.sdkman/candidates/java/21.0.4-tem/',
+            path = find_jdk(21) or java_home,
           },
         },
       },
@@ -65,6 +79,21 @@ return {
 
   init_options = {
     bundles = bundles,
+    settings = {
+      java = {
+        imports = {
+          gradle = {
+            wrapper = {
+              checksums = {
+                { sha256 = '238e777fcddd7e34f9708186085def2abd6e08e658505b38718d79d74c21abd5', allowed = true },
+                { sha256 = '3b8a25775a69158b5ad2b1d17a80a88dc7b40a352a73eb27d06c612a7ce68e98', allowed = true },
+                { sha256 = '621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8', allowed = true },
+              },
+            },
+          },
+        },
+      },
+    },
   },
 
   on_attach = function(client, bufnr)

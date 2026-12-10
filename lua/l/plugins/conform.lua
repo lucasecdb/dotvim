@@ -10,6 +10,7 @@ require('conform').setup {
     php = { 'php_cs_fixer' },
     gdscript = { 'gdformat' },
     graphql = { 'prettier' },
+    python = { 'autopep8' },
   },
   formatters = {
     ignore_format = {
