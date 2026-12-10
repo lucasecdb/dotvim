@@ -37,6 +37,12 @@ end, { silent = true })
 vim.keymap.set('n', '<leader>co', ':copen<cr>', { silent = true })
 vim.keymap.set('n', '<leader>cc', ':cclose<cr>', { silent = true })
 
+-- Multicursor
+vim.keymap.set('n', '<c-q>', function()
+  local mc_ns = vim.api.nvim_create_namespace 'nvim.multicursor'
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { silent = true })
+
 -- [[ Insert mode ]]
 
 vim.keymap.set('i', 'jk', '<esc>') -- Go back to normal mode with jk
